@@ -1,0 +1,10 @@
+.env
+node_modules
+.next
+dist
+tmp
+.DS_Store
+*.log
+.env.*
+!*.example
+backups/

@@ -1,0 +1,7 @@
+FROM golang:1.23-alpine
+WORKDIR /api
+RUN apk add --no-cache git && go install github.com/air-verse/air@latest
+COPY go.mod go.sum* ./
+RUN go mod download || true
+EXPOSE 8080
+CMD ["sh", "-c", "go mod tidy && air -c .air.toml"]
